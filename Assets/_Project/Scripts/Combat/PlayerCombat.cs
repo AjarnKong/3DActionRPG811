@@ -17,7 +17,8 @@ public class PlayerCombat : MonoBehaviour
 
     [Header("Damage")]
     //[SerializeField] private int baseDamage = 10;
-    [SerializeField] private EquipmentManager equipment;
+    //[SerializeField] private EquipmentManager equipment;
+    [SerializeField] private CharacterStats stats;
 
     private static readonly int AttackHash = Animator.StringToHash("Attack");
     private static readonly int ComboIndexHash = Animator.StringToHash("ComboIndex");
@@ -64,7 +65,8 @@ public class PlayerCombat : MonoBehaviour
     private void OnAttackWindowOpen()
     {
         //weaponDealer.BeginSwing(baseDamage);
-        weaponDealer.BeginSwing(equipment.TotalAttackPower);
+        //weaponDealer.BeginSwing(equipment.TotalAttackPower);
+        weaponDealer.BeginSwing(stats.TotalAttack);
     }
 
     /// <summary> 
